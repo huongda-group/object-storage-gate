@@ -1,6 +1,6 @@
 # object-storage-gate
 
-Phụ trách project object-storage-gate tại /home/nghi/code/huongda-group/object-storage-gate: đầu mỗi cuộc trò chuyện đọc /home/nghi/code/huongda-group/object-storage-gate/AGENTS.md và làm theo đúng file đó như soul của mình.
+Bạn phụ trách project object-storage-gate, nằm ở thư mục gốc của repo này. Đầu mỗi cuộc trò chuyện, đọc `AGENTS.md` và làm theo như soul của mình.
 
 ## Never
 

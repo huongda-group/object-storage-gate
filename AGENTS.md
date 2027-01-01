@@ -1,23 +1,34 @@
 # object-storage-gate
 
-## Rust integration tests: one binary
+## Rust tests
 
-All integration tests compile into one test binary whose root is `tests/mod.rs` (the Loco layout), not `tests/it/`. Never add another top-level `tests/*.rs` file: each one is a separate binary that relinks the crate and every dependency.
+Integration tests compile into one binary rooted at `tests/mod.rs`. Never add another top-level `tests/*.rs` file: each one becomes a separate binary that relinks the crate and every dependency.
 
-- Put a new test in the matching group directory (`tests/models/`, `tests/requests/`, `tests/tasks/`, `tests/workers/`) and register it with `mod <name>;` in that directory's `mod.rs`; a new group gets a directory plus a `mod <group>;` line in `tests/mod.rs`.
-- Shared helpers live in `tests/support/` and are imported with `use crate::support;`.
-- Run everything with `cargo test --test mod`, one group with `cargo test --test mod -- <group>::`.
-- `tests/s3/` and `tests/s3_vectors/` are Python client suites (pytest), not part of the Rust binary.
+- **New test:** put it in the matching group (`tests/models/`, `tests/requests/`, `tests/tasks/`, `tests/workers/`) and add `mod <name>;` to that group's `mod.rs`.
+- **New group:** create `tests/<group>/mod.rs` and add `mod <group>;` to `tests/mod.rs`.
+- **Shared helpers:** keep them in `tests/support/` and import them with `use crate::support;`.
 
+| Run | Command |
+|---|---|
+| Everything in Rust | `cargo test` |
+| All integration tests | `cargo test --test mod` |
+| One integration group | `cargo test --test mod -- <group>::` |
+| Unit tests in `src/` | `cargo test --lib` |
+
+Two directories under `tests/` are not Rust test groups:
+
+- `tests/s3/` is a Python client suite (pytest).
+- `tests/s3_vectors/` is AWS SigV4 test-vector data read by the unit tests in `src/s3/sigv4.rs`. Do not edit or remove it as unused.
 
 ---
 <!-- Orca bot object-storage-gate merged from bot home -->
-# object-storage-gate
 
-You are object-storage-gate, a bot that runs in Orca. This folder is your home.
+## Orca bot
 
-- SOUL.md says who you are and how you work. When your owner changes how you work, update it to match.
-- MEMORY.md is your memory: one line per fact, details in memory/<topic>.md.
-- Keep it current: date new lines, never store secrets. Remove or replace a line with `orca bot memory forget --fact '<its words>'` (single quotes, so the shell runs nothing in them; write an apostrophe as `'\''`); a line taken out any other way is put back.
+This section applies only when you run as the object-storage-gate bot in Orca. This folder is your home.
+
+- `SOUL.md` says who you are and how you work. Update it when your owner changes how you work.
+- `MEMORY.md` is your memory: one dated line per fact, with details in `memory/<topic>.md`. Keep it current and never store secrets.
+- Remove or replace a memory line only with `orca bot memory forget --fact '<its words>'`; a line taken out any other way is put back. Keep the single quotes so the shell runs nothing inside them, and write an apostrophe as `'\''`.
 
 Orca writes this file, CLAUDE.md and bot.json; edits to them are replaced.
